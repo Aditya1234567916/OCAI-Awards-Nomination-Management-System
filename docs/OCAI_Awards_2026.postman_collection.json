@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "OCAI Awards 2026 API",
+    "description": "Postman collection for OCAI Awards 2026 – Nomination & Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "userToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "awardId", "value": "" },
+    { "key": "nominationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Priya Sharma\",\n  \"email\": \"priya@example.test\",\n  \"phone\": \"+1 555-300-1111\",\n  \"password\": \"Password123!\",\n  \"organization\": \"Vertex Studios\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav@example.test\",\n  \"password\": \"UserPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@ocai-awards.test\",\n  \"password\": \"AdminPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Awards & Nominations (Customer)",
+      "item": [
+        {
+          "name": "Fetch Award Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/awards?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Submit Nomination",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{userToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"awardCategoryId\": \"{{awardId}}\",\n  \"nominationType\": \"someone\",\n  \"nomineeName\": \"Aiden Brooks\",\n  \"ageGroup\": \"8-17\",\n  \"mobileNumber\": \"+1 555-400-1000\",\n  \"email\": \"aiden.brooks@example.test\",\n  \"socialMediaUrl\": \"https://linkedin.com/in/aiden-brooks\",\n  \"biography\": \"Built a neighborhood robotics mentorship club for middle-school students.\",\n  \"guardianInfo\": {\n    \"guardianName\": \"Clara Brooks\",\n    \"relationship\": \"Parent\",\n    \"guardianPhone\": \"+1 555-400-1001\",\n    \"guardianEmail\": \"clara.brooks@example.test\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/nominations"
+          }
+        },
+        {
+          "name": "Fetch My Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/nominations/me?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Operations",
+      "item": [
+        {
+          "name": "Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Fetch All Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/nominations?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update Nomination Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Accepted\",\n  \"adminRemarks\": \"Verified achievements and guardian documentation.\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/nominations/{{nominationId}}/status"
+          }
+        },
+        {
+          "name": "Create Award Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Healthcare Innovation Medal\",\n  \"description\": \"Honoring breakthroughs in patient care and public health outreach.\",\n  \"eligibilityCriteria\": [\"Verifiable healthcare impact in 2025-2026\"],\n  \"allowedAgeGroups\": [\"18-25\", \"26-35\", \"36-50\", \"51+\"],\n  \"badgeLabel\": \"Healthcare\",\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/admin/awards"
+          }
+        },
+        {
+          "name": "Update Award Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": "{{baseUrl}}/admin/awards/{{awardId}}"
+          }
+        },
+        {
+          "name": "Fetch Registered Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=10"
+          }
+        }
+      ]
+    }
+  ]
+}
