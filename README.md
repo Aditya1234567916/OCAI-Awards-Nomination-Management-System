@@ -43,26 +43,12 @@ ocai-awards-2026/
 npm run install:all
 ```
 
-### 2. Configure Environment Variables
-Create `backend/.env` for local development with the following variables:
-```env
-PORT=5000
-NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/ocai_awards_2026
-JWT_SECRET=ocai_awards_2026_dev_jwt_secret_key_change_in_prod
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-AUTO_IN_MEMORY_FALLBACK=true
-SEED_ON_EMPTY=true
-```
-> **Note**: If MongoDB is running locally at `MONGODB_URI`, the backend connects directly. When `AUTO_IN_MEMORY_FALLBACK=true`, if local MongoDB is stopped, it seamlessly boots an embedded `MongoMemoryServer` and seeds fictional sample data automatically.
-
-### 3. Seed Sample Data (Optional manual run)
+### 2. Seed Sample Data (Optional manual run)
 ```bash
 npm run seed
 ```
 
-### 4. Start Development Servers (Frontend + Backend)
+### 3. Start Development Servers (Frontend + Backend)
 ```bash
 npm run dev
 ```
