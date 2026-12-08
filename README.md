@@ -44,7 +44,7 @@ npm run install:all
 ```
 
 ### 2. Configure Environment Variables
-Copy `backend/.env.example` to `backend/.env` (already preconfigured for local development):
+Create `backend/.env` for local development with the following variables:
 ```env
 PORT=5000
 NODE_ENV=development
